@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d2b">
+<title>UML Diagram Studio | Md. Abu Bakor</title>
+<style>
+:root{
+ --bg:#0d1913;--panel:#14251b;--panel2:#1b3023;--panel3:#20392a;
+ --text:#e8f0e8;--muted:#a7b9aa;--line:#294334;--green:#55cf88;
+ --green2:#1b6744;--gold:#f0c65b;--shadow:0 16px 45px rgba(0,0,0,.18);
+ --radius:12px;
+}
+[data-theme="light"]{
+ --bg:#f3f6f1;--panel:#fff;--panel2:#f2f6f0;--panel3:#e8f1e8;
+ --text:#1d3024;--muted:#637668;--line:#d8e4d9;--green:#16834b;
+ --green2:#d9f1e2;--gold:#a77b13;--shadow:0 12px 35px rgba(26,60,38,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:var(--green)}
+.site-header{background:linear-gradient(105deg,#103b2a,#1c6544);color:#f5fff7;border-bottom:1px solid #397455}
+.header-inner{max-width:920px;margin:auto;padding:18px 18px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.course{font-size:13px;margin-bottom:4px;color:#d7e8dc}
+.site-title{font:800 clamp(29px,5vw,46px)/1.12 system-ui,sans-serif;margin:5px 0 12px;letter-spacing:-1px}
+.student{font-size:14px;font-weight:bold}
+.teacher-card{border:1px solid #ffffff45;background:#ffffff12;border-radius:10px;padding:10px 16px;min-width:225px;font-size:13px;line-height:1.5}
+.teacher-card strong{display:block;color:#f2c75b;font:700 18px system-ui,sans-serif}
+.teacher-card a{color:#e8f5ec;font-weight:bold}
+.header-tools{max-width:920px;margin:-15px auto 0;padding:0 18px;display:flex;justify-content:flex-end;position:relative}
+.theme-btn{border:1px solid #ffffff50;background:#123e2c;color:white;border-radius:8px;padding:7px 12px;font:600 12px system-ui,sans-serif}
+.nav-wrap{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 5px 18px #0002}
+.nav{max-width:920px;margin:auto;display:flex;justify-content:center;gap:6px;padding:0 12px;overflow-x:auto}
+.nav button{white-space:nowrap;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);padding:12px 16px;font:600 13px system-ui,sans-serif}
+.nav button.active{color:var(--green);border-bottom-color:var(--gold)}
+.nav button:hover{color:var(--green)}
+main{max-width:850px;margin:54px auto 0;padding:0 16px}
+.page{display:none}
+.page.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--radius);padding:25px 22px 28px;box-shadow:var(--shadow)}
+.intro h2{font:800 27px/1.25 system-ui,sans-serif;margin:3px 0 8px}
+.intro>p{margin:0;color:var(--muted);font-size:16px}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 20px}
+.badge{background:var(--panel2);border:1px solid var(--line);padding:3px 9px;border-radius:5px;font-size:12px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 16px;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:10px 14px;font-weight:bold;white-space:nowrap}
+.tabs button.active{color:var(--text);border-bottom-color:var(--gold)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+details{border:1px solid var(--line);background:var(--panel2);border-radius:9px;margin:9px 0;overflow:hidden}
+summary{padding:10px 14px;cursor:pointer;font-weight:bold;font-family:system-ui,sans-serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸";display:inline-block;margin-right:8px;color:var(--green)}
+details[open]>summary:before{content:"▾"}
+.detail-body{padding:3px 16px 15px;color:var(--text)}
+.detail-body p:first-child{margin-top:7px}
+h3{font:750 18px system-ui,sans-serif;margin:12px 0}
+h4{font:700 15px system-ui,sans-serif;margin:14px 0 6px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel3);font-family:system-ui,sans-serif}
+code{background:var(--panel3);padding:2px 5px;border-radius:4px;color:var(--green);font-size:.92em}
+pre{background:#0b1710;color:#d9f1df;padding:16px;border-radius:9px;overflow:auto;font-size:12px;line-height:1.65}
+.relationships{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rel-card{border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--panel)}
+.rel-card svg{width:100%;height:55px;color:var(--text)}
+.rel-card p{font-size:12px;color:var(--muted);margin:5px 0}
+.rel-card .test{color:var(--green);font-weight:bold}
+.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.btn{border:1px solid var(--line);border-radius:7px;padding:8px 12px;background:var(--panel2);color:var(--text);font:600 12px system-ui,sans-serif}
+.btn.primary{background:var(--green2);border-color:var(--green);color:var(--text)}
+.zoom-label{margin-left:auto;color:var(--muted);font:12px system-ui,sans-serif}
+.diagram-wrap{height:430px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);border-radius:9px;cursor:grab;touch-action:none}
+.diagram-wrap:active{cursor:grabbing}
+.diagram-wrap svg{width:100%;height:100%;display:block;transform-origin:0 0}
+.node{cursor:pointer}
+.node rect{fill:var(--panel);stroke:var(--muted);stroke-width:1.5}
+.node:hover rect,.node.selected rect{stroke:var(--green);stroke-width:3}
+.node text{fill:var(--text);font:12px system-ui,sans-serif}
+.node .small{fill:var(--muted);font-size:10px}
+.edge{stroke:var(--muted);stroke-width:1.7;fill:none}
+.edge-label{fill:var(--green);font:11px system-ui,sans-serif;font-weight:bold}
+.info{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:12px 14px;margin-top:10px}
+.info strong{color:var(--green);font-family:system-ui,sans-serif}
+.info p{color:var(--muted);margin:4px 0 0;font-size:13px}
+.callout{border-left:3px solid var(--gold);background:var(--panel2);padding:10px 13px;margin:12px 0;border-radius:0 7px 7px 0}
+.stepbox{border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:15px;margin-top:12px}
+.step-count{color:var(--green);font:700 12px system-ui,sans-serif}
+.stepbox h4{font-size:17px}
+.step-controls{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.question{padding:12px 0;border-bottom:1px solid var(--line)}
+.question:last-of-type{border:0}
+.question h4{margin:0 0 8px}
+.option{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 11px;margin:5px 0;border-radius:7px;font-size:13px}
+.option:hover:not(:disabled){border-color:var(--green)}
+.option.correct{border-color:#42b879;background:#1b5837}
+.option.wrong{border-color:#d66;background:#633033}
+.feedback{font-size:12px;color:var(--muted);margin-top:6px}
+.score{background:var(--panel3);padding:12px;border-radius:7px;color:var(--green);font-weight:bold;margin-top:12px}
+.compare-wrap{overflow-x:auto}
+.compare-table{min-width:690px}
+footer{text-align:center;color:var(--muted);padding:35px 15px 28px;font-size:13px}
+footer strong{color:var(--text)}
+.hidden{display:none!important}
+@media(max-width:650px){
+ .header-inner{display:block;padding-bottom:24px}
+ .teacher-card{margin-top:15px;max-width:300px}
+ .header-tools{margin-top:-12px}
+ main{margin-top:28px}
+ .panel{padding:18px 14px}
+ .relationships{grid-template-columns:1fr}
+ .diagram-wrap{height:350px}
+ .nav{justify-content:flex-start}
+ .intro h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <div>
+   <div class="course">ICT 3107 · Software Engineering and Project Management</div>
+   <h1 class="site-title">UML Diagram Studio</h1>
+   <div class="student">Prepared by Md. Abu Bakor · ID IT24014</div>
+  </div>
+  <div class="teacher-card">
+   Course Teacher
+   <strong>Prof. Dr. Ziaur Rahman</strong>
+   <a href="https://rahmanziaur.github.io/" target="_blank" rel="noopener">rahmanziaur.github.io ↗</a><br>
+   Dept. of ICT, MBSTU
+  </div>
+ </div>
+ <div class="header-tools"><button class="theme-btn" id="themeBtn">☀ Light mode</button></div>
+</header>
+<div class="nav-wrap">
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-page="class">Class Diagram</button>
+  <button data-page="deployment">Deployment Diagram</button>
+  <button data-page="object">Object Diagram</button>
+  <button data-page="compare">Compare</button>
+ </nav>
+</div>
+<main>
+
+<!-- CLASS -->
+<section class="page active" id="class">
+ <div class="panel">
+  <div class="intro">
+   <h2>Class Diagram</h2>
+   <p>The static blueprint of an object-oriented system: its classes, their contents, and how they relate.</p>
+   <div class="badges"><span class="badge">Type: Structural</span><span class="badge">Used in: Analysis and Design</span><span class="badge">Maps to: Source code</span></div>
+  </div>
+  <div class="tabs" role="tablist">
+   <button class="active" data-tab="class-theory">📘 Theory</button>
+   <button data-tab="class-diagram">📐 Diagram</button>
+   <button data-tab="class-example">✏️ Example</button>
+  </div>
+  <div class="tab-content active" id="class-theory">
+   <details open><summary>1. What is a class diagram?</summary><div class="detail-body">
+    <p>A <b>UML Class Diagram</b> is a structural diagram that describes the classes in a system, their attributes and operations, and the relationships among them. It models the static structure rather than how the system behaves over time.</p>
+    <p>It is widely used because it connects requirements and code. During analysis it models real-world concepts; during design it adds implementation details such as types, visibility and interfaces.</p>
+    <p><b>Class vs object:</b> a class is a template (such as <code>Book</code>); an object is one instance of it (such as <code>b1 : Book</code>). Instances appear in an Object Diagram.</p>
+   </div></details>
+   <details><summary>2. Notation of a class</summary><div class="detail-body">
+    <p>A class rectangle normally has three compartments:</p>
+    <table><tr><th>Compartment</th><th>Purpose</th><th>Example</th></tr>
+     <tr><td>Class name</td><td>Identifies the class</td><td>Student</td></tr>
+     <tr><td>Attributes</td><td>Stores state/data</td><td>- studentId : String</td></tr>
+     <tr><td>Operations</td><td>Defines behaviour</td><td>+ enrollCourse() : void</td></tr></table>
+    <h4>Visibility symbols</h4>
+    <table><tr><th>Symbol</th><th>Visibility</th><th>Meaning</th></tr>
+     <tr><td><code>+</code></td><td>Public</td><td>Accessible to other classes</td></tr>
+     <tr><td><code>-</code></td><td>Private</td><td>Accessible within the class</td></tr>
+     <tr><td><code>#</code></td><td>Protected</td><td>Accessible in the class and its subclasses</td></tr>
+     <tr><td><code>~</code></td><td>Package</td><td>Accessible within the same package</td></tr></table>
+   </div></details>
+   <details><summary>3. Relationships between classes</summary><div class="detail-body">
+    <div class="relationships">
+     <div class="rel-card"><b>Association</b><svg viewBox="0 0 250 55"><rect x="5" y="12" width="55" height="28" fill="none" stroke="currentColor"/><rect x="190" y="12" width="55" height="28" fill="none" stroke="currentColor"/><path d="M60 26H190" stroke="currentColor" stroke-width="2"/></svg><p>Solid line. A structural link between classes.</p><p class="test">Example: Student enrolls in Course.</p><p class="test">Test: “A Student is associated with a Course.”</p></div>
+     <div class="rel-card"><b>Aggregation</b><svg viewBox="0 0 250 55"><rect x="5" y="12" width="55" height="28" fill="none" stroke="currentColor"/><rect x="190" y="12" width="55" height="28" fill="none" stroke="currentColor"/><path d="M60 26H190 M60 26L48 17 36 26 48 35Z" stroke="currentColor" fill="var(--panel)" stroke-width="2"/></svg><p>Hollow diamond at the whole end. Parts can exist independently.</p><p class="test">Example: Department aggregates Teachers.</p><p class="test">Test: “A Teacher can exist without that Department.”</p></div>
+     <div class="rel-card"><b>Composition</b><svg viewBox="0 0 250 55"><rect x="5" y="12" width="55" height="28" fill="none" stroke="currentColor"/><rect x="190" y="12" width="55" height="28" fill="none" stroke="currentColor"/><path d="M60 26H190 M60 26L48 17 36 26 48 35Z" stroke="currentColor" fill="currentColor" stroke-width="2"/></svg><p>Filled diamond at the whole end. Strong ownership and lifecycle dependency.</p><p class="test">Example: Student owns Enrollment records.</p><p class="test">Test: “An Enrollment belongs to one Student's lifecycle.”</p></div>
+     <div class="rel-card"><b>Inheritance / Generalization</b><svg viewBox="0 0 250 55"><rect x="5" y="12" width="55" height="28" fill="none" stroke="currentColor"/><rect x="190" y="12" width="55" height="28" fill="none" stroke="currentColor"/><path d="M60 26H190 M190 26L177 17V35Z" stroke="currentColor" fill="var(--panel)" stroke-width="2"/></svg><p>Solid line and hollow triangle pointing to the parent.</p><p class="test">Example: Student extends Person.</p><p class="test">Test: “Student is a kind of Person.”</p></div>
+     <div class="rel-card"><b>Dependency</b><svg viewBox="0 0 250 55"><rect x="5" y="12" width="55" height="28" fill="none" stroke="currentColor"/><rect x="190" y="12" width="55" height="28" fill="none" stroke="currentColor"/><path d="M60 26H190 M190 26L178 19 M190 26L178 33" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="5 3"/></svg><p>Dashed line with open arrow. One class temporarily uses another.</p><p class="test">Example: ReportService uses Student.</p><p class="test">Test: “ReportService depends on Student.”</p></div>
+     <div class="rel-card"><b>Realization</b><svg viewBox="0 0 250 55"><rect x="5" y="12" width="55" height="28" fill="none" stroke="currentColor"/><rect x="190" y="12" width="55" height="28" fill="none" stroke="currentColor"/><path d="M60 26H190 M190 26L177 17V35Z" stroke="currentColor" fill="var(--panel)" stroke-width="2" stroke-dasharray="5 3"/></svg><p>Dashed line with hollow triangle pointing to the specification/interface.</p><p class="test">Example: CardPayment realizes Payment.</p><p class="test">Test: “CardPayment implements Payment.”</p></div>
+    </div>
+   </div></details>
+   <details><summary>4. How to draw a class diagram (step by step)</summary><div class="detail-body"><ol><li>Identify important entities in the problem domain.</li><li>Turn each entity into a candidate class.</li><li>List attributes and operations for each class.</li><li>Identify association, inheritance and other relationships.</li><li>Add multiplicity where needed (1, 0..1, 1..*, 0..*).</li><li>Check ownership and navigability where relevant.</li><li>Review the model against the requirements.</li></ol></div></details>
+   <details><summary>5. Good practice and common mistakes</summary><div class="detail-body"><ul><li>Use meaningful singular class names such as <code>Student</code>.</li><li>Keep responsibilities focused; avoid one “god class”.</li><li>Use inheritance only for a genuine “is-a” relationship.</li><li>Do not confuse aggregation with composition.</li><li>Add multiplicity when the number of related instances matters.</li><li>A class diagram is not a flowchart and does not show time sequence.</li></ul></div></details>
+   <details><summary>6. Advantages and limitations</summary><div class="detail-body"><h4>Advantages</h4><ul><li>Communicates the static structure clearly.</li><li>Supports object-oriented analysis and design.</li><li>Helps plan classes before coding.</li><li>Documents attributes, operations and relationships.</li><li>Can guide implementation and testing.</li></ul><h4>Limitations</h4><ul><li>Does not show the sequence of runtime behaviour.</li><li>Large diagrams can become difficult to read.</li><li>Can become outdated as requirements change.</li><li>May oversimplify complex business rules.</li><li>Requires design judgement to choose suitable abstractions.</li></ul></div></details>
+  </div>
+  <div class="tab-content" id="class-diagram">
+   <h3>University Management System</h3><p class="muted">Select a class to read its role. Drag the canvas to pan; use zoom controls.</p>
+   <div class="toolbar"><button class="btn" onclick="zoom('class',1.15)">＋ Zoom in</button><button class="btn" onclick="zoom('class',.87)">− Zoom out</button><button class="btn" onclick="reset('class')">↺ Reset</button><span class="zoom-label" id="class-zoom">100%</span></div>
+   <div class="diagram-wrap" id="class-wrap"><svg id="class-svg" viewBox="0 0 900 570" role="img" aria-label="University class diagram"></svg></div>
+   <div class="info" id="class-info"><strong>Diagram explorer</strong><p>Choose a class in the diagram to view details.</p></div>
+   <div class="callout">Model note: Department aggregates Teacher and Course. Student composes Enrollment records; each Enrollment is associated with a Course. This avoids giving an Enrollment two composite owners.</div>
+   <h4>Explain Step by Step</h4><button class="btn primary" onclick="beginSteps('class')">Explain Step by Step</button><div class="stepbox hidden" id="class-step"></div>
+  </div>
+  <div class="tab-content" id="class-example">
+   <h3>Real-life example: University Management System</h3>
+   <p>A university has departments. A department has teachers and offers courses. Students enrol in courses. Each enrolment records a date and grade.</p>
+   <h4>Java code illustration</h4>
+<pre><code>abstract class Person {
+    protected String name;
+    protected String id;
+    public Person(String name, String id) {
+        this.name = name;
+        this.id = id;
+    }
+    public abstract void displayInfo();
+}
+class Student extends Person {
+    private String semester;
+    public Student(String n, String id, String semester) {
+        super(n, id);
+        this.semester = semester;
+    }
+    public void displayInfo() {
+        System.out.println(name + " " + semester);
+    }
+}
+class Teacher extends Person {
+    private String designation;
+    public Teacher(String n, String id, String designation) {
+        super(n, id);
+        this.designation = designation;
+    }
+    public void displayInfo() {
+        System.out.println(name + " " + designation);
+    }
+}
+class Course {
+    String courseCode;
+    String courseName;
+    int credit;
+}
+class Enrollment {
+    Student student;
+    Course course;
+    String date;
+    String grade;
+}
+class Department {
+    String name;
+    java.util.List&lt;Teacher&gt; teachers;
+    java.util.List&lt;Course&gt; courses;
+}</code></pre>
+   <p class="muted">The code illustrates class structure and inheritance. In a complete application, constructors, collection handling, validation and persistence would also be implemented.</p>
+   <h4>Construction workflow</h4><ol><li>Identify Person, Student, Teacher, Department, Course and Enrollment.</li><li>Place shared identity attributes in Person.</li><li>Make Student and Teacher inherit Person.</li><li>Aggregate teachers and courses under Department.</li><li>Represent Student–Enrollment composition and Enrollment–Course association.</li><li>Add suitable multiplicities and review the model.</li></ol>
+   <h4>Knowledge Check</h4><div id="class-quiz"></div>
+  </div>
+ </div>
+</section>
+
+<!-- DEPLOYMENT -->
+<section class="page" id="deployment"><div class="panel">
+ <div class="intro"><h2>Deployment Diagram</h2><p>The physical view of a system: devices, execution environments, deployed artifacts and communication paths.</p><div class="badges"><span class="badge">Type: Structural</span><span class="badge">Used in: System Architecture</span><span class="badge">Maps to: Infrastructure</span></div></div>
+ <div class="tabs"><button class="active" data-tab="deployment-theory">📘 Theory</button><button data-tab="deployment-diagram">📐 Diagram</button><button data-tab="deployment-example">✏️ Example</button></div>
+ <div class="tab-content active" id="deployment-theory">
+  <details open><summary>1. What is a deployment diagram?</summary><div class="detail-body"><p>A <b>UML Deployment Diagram</b> models the physical arrangement of runtime nodes and the deployment of software artifacts on those nodes. It is useful for planning distributed systems, infrastructure and communication.</p><p>It answers questions such as: Which machine hosts the application? Where is the database? Which nodes communicate with one another?</p></div></details>
+  <details><summary>2. Main components and notation</summary><div class="detail-body"><table><tr><th>Element</th><th>Meaning</th><th>Example</th></tr><tr><td>Node</td><td>Computational resource</td><td>Server</td></tr><tr><td>Device Node</td><td>Physical device</td><td>Phone, computer</td></tr><tr><td>Execution Environment</td><td>Software container/runtime inside a node</td><td>JVM, application server</td></tr><tr><td>Artifact</td><td>Deployable physical software item</td><td>app.jar, web.war</td></tr><tr><td>Communication Path</td><td>Communication association between nodes</td><td>Network connection</td></tr><tr><td>Deployment</td><td>Artifact deployed on a node</td><td>app.jar deployed to server</td></tr></table></div></details>
+  <details><summary>3. How does it work?</summary><div class="detail-body"><ol><li>Identify physical devices and computational nodes.</li><li>Identify the execution environments hosted by nodes.</li><li>Identify deployable artifacts.</li><li>Place artifacts on their target nodes.</li><li>Connect communicating nodes with paths.</li><li>Label important interfaces or protocols.</li><li>Review the deployment against operational needs.</li></ol></div></details>
+  <details><summary>4. Advantages and limitations</summary><div class="detail-body"><h4>Advantages</h4><ul><li>Shows physical infrastructure clearly.</li><li>Supports deployment and capacity planning.</li><li>Clarifies distributed system topology.</li><li>Helps identify network dependencies.</li><li>Improves communication between developers and administrators.</li></ul><h4>Limitations</h4><ul><li>Does not explain internal program logic.</li><li>Does not show detailed business workflows.</li><li>Large topologies can become cluttered.</li><li>Must be updated when infrastructure changes.</li><li>Does not replace component or class diagrams.</li></ul></div></details>
+ </div>
+ <div class="tab-content" id="deployment-diagram">
+  <h3>Online Shopping System</h3><p class="muted">Select a deployment node to see its responsibility.</p>
+  <div class="toolbar"><button class="btn" onclick="zoom('deployment',1.15)">＋ Zoom in</button><button class="btn" onclick="zoom('deployment',.87)">− Zoom out</button><button class="btn" onclick="reset('deployment')">↺ Reset</button><span class="zoom-label" id="deployment-zoom">100%</span></div>
+  <div class="diagram-wrap" id="deployment-wrap"><svg id="deployment-svg" viewBox="0 0 950 530" role="img" aria-label="Online shopping deployment diagram"></svg></div>
+  <div class="info" id="deployment-info"><strong>Diagram explorer</strong><p>Select a node to view its role.</p></div>
+  <h4>Explain Step by Step</h4><button class="btn primary" onclick="beginSteps('deployment')">Explain Step by Step</button><div class="stepbox hidden" id="deployment-step"></div>
+ </div>
+ <div class="tab-content" id="deployment-example">
+  <h3>Real-life example: Online Shopping</h3><ol><li><b>Client device:</b> Customer opens the website in a browser or mobile app.</li><li><b>Web server:</b> Receives the HTTPS request and serves the interface.</li><li><b>Application server:</b> Processes product, account and order logic through REST APIs.</li><li><b>Payment gateway:</b> Processes payment through a secure provider interface.</li><li><b>Database server:</b> Stores users, products and orders; the Java application may access it through JDBC.</li><li><b>Response:</b> The application returns confirmation to the customer.</li></ol>
+  <div class="callout">HTTPS is a network protocol. REST is an API architectural style, while JDBC is a Java database connectivity API. These labels describe different layers of communication.</div>
+  <h4>Knowledge Check</h4><div id="deployment-quiz"></div>
+ </div>
+</div></section>
+
+<!-- OBJECT -->
+<section class="page" id="object"><div class="panel">
+ <div class="intro"><h2>Object Diagram</h2><p>A snapshot of object instances, their actual attribute values and links at a particular moment.</p><div class="badges"><span class="badge">Type: Structural</span><span class="badge">Used in: Modeling and Testing</span><span class="badge">Maps to: Object State</span></div></div>
+ <div class="tabs"><button class="active" data-tab="object-theory">📘 Theory</button><button data-tab="object-diagram">📐 Diagram</button><button data-tab="object-example">✏️ Example</button></div>
+ <div class="tab-content active" id="object-theory">
+  <details open><summary>1. What is an object diagram?</summary><div class="detail-body"><p>An <b>UML Object Diagram</b> shows specific instances of classes, their attribute values and links at a particular point in time. It is like a snapshot of a running system's object structure.</p><p>A Class Diagram shows general templates; an Object Diagram shows actual examples created from those templates.</p></div></details>
+  <details><summary>2. Main components and notation</summary><div class="detail-body"><table><tr><th>Component</th><th>Description</th><th>Example</th></tr><tr><td>Object name</td><td>Name of an instance</td><td>student1</td></tr><tr><td>Class name</td><td>Classifier of the instance</td><td>Student</td></tr><tr><td>Attributes</td><td>Properties of an instance</td><td>name</td></tr><tr><td>Attribute values</td><td>Actual values at snapshot time</td><td>"Rahim"</td></tr><tr><td>Links</td><td>Connections between instances</td><td>student1 — enrollment1</td></tr></table><p>Notation: <code>student1 : Student</code>. The object specification is underlined in standard UML. An anonymous object may be written <code>: Student</code>.</p></div></details>
+  <details><summary>3. How does it work?</summary><div class="detail-body"><ol><li>Choose a scenario and a point in time.</li><li>Identify the relevant classes.</li><li>Create object instances from those classes.</li><li>Assign actual attribute values.</li><li>Draw links that conform to class associations.</li><li>Check that values and links represent a consistent snapshot.</li></ol></div></details>
+  <details><summary>4. Advantages and limitations</summary><div class="detail-body"><h4>Advantages</h4><ul><li>Makes abstract class models concrete.</li><li>Shows actual object relationships.</li><li>Helps validate class structures.</li><li>Useful for testing and debugging.</li><li>Communicates a particular system state.</li></ul><h4>Limitations</h4><ul><li>Shows only one snapshot in time.</li><li>Does not explain behaviour or sequence.</li><li>Many objects can make the diagram cluttered.</li><li>Values can become outdated as state changes.</li><li>Does not replace a Class Diagram.</li></ul></div></details>
+ </div>
+ <div class="tab-content" id="object-diagram">
+  <h3>University Enrollment Snapshot</h3><p class="muted">Select an object to inspect its values.</p>
+  <div class="toolbar"><button class="btn" onclick="zoom('object',1.15)">＋ Zoom in</button><button class="btn" onclick="zoom('object',.87)">− Zoom out</button><button class="btn" onclick="reset('object')">↺ Reset</button><span class="zoom-label" id="object-zoom">100%</span></div>
+  <div class="diagram-wrap" id="object-wrap"><svg id="object-svg" viewBox="0 0 950 560" role="img" aria-label="University object diagram"></svg></div>
+  <div class="info" id="object-info"><strong>Diagram explorer</strong><p>Select an object to inspect its values.</p></div>
+  <h4>Explain Step by Step</h4><button class="btn primary" onclick="beginSteps('object')">Explain Step by Step</button><div class="stepbox hidden" id="object-step"></div>
+ </div>
+ <div class="tab-content" id="object-example">
+  <h3>Real-life example: Student Enrollment</h3>
+  <p>At a particular point in time, a student has enrolled in Software Engineering, taught by a teacher in the ICT Department.</p>
+  <table><tr><th>Object</th><th>Class</th><th>Attribute values</th></tr>
+   <tr><td>student1</td><td>Student</td><td>studentId="IT24014", name="Rahim", semester="4th"</td></tr>
+   <tr><td>course1</td><td>Course</td><td>courseCode="ICT3107", courseName="Software Engineering", credit=3</td></tr>
+   <tr><td>teacher1</td><td>Teacher</td><td>teacherId="T101", name="Dr. Karim"</td></tr>
+   <tr><td>department1</td><td>Department</td><td>name="ICT", building="Academic"</td></tr>
+   <tr><td>enrollment1</td><td>Enrollment</td><td>date="2026-09-01", grade="A"</td></tr></table>
+  <div class="callout">The object name and values are illustrative. The student ID is set to IT24014 as supplied for this project; the sample personal name is Rahim as specified in the example.</div>
+  <h4>Knowledge Check</h4><div id="object-quiz"></div>
+ </div>
+</div></section>
+
+<!-- COMPARE -->
+<section class="page" id="compare"><div class="panel">
+ <div class="intro"><h2>Compare UML Diagrams</h2><p>Understand how the three structural diagrams represent different views of a software system.</p><div class="badges"><span class="badge">Category: Structural UML</span><span class="badge">Purpose: Comparison</span></div></div>
+ <h3>Comparison table</h3><div class="compare-wrap"><table class="compare-table"><tr><th>Criteria</th><th>Class Diagram</th><th>Deployment Diagram</th><th>Object Diagram</th></tr>
+ <tr><td>Purpose</td><td>Describe static logical structure</td><td>Describe physical deployment</td><td>Show a snapshot of instances</td></tr>
+ <tr><td>Main components</td><td>Classes, attributes, operations, relationships</td><td>Nodes, devices, execution environments, artifacts</td><td>Objects, values, links</td></tr>
+ <tr><td>Focus</td><td>Logical design</td><td>Hardware and runtime architecture</td><td>Instance-level state</td></tr>
+ <tr><td>Representation</td><td>Class rectangles and relationship connectors</td><td>3D nodes and communication paths</td><td>Underlined object specifications and links</td></tr>
+ <tr><td>Usage</td><td>Analysis and object-oriented design</td><td>Infrastructure and deployment planning</td><td>Validation, testing and examples</td></tr>
+ <tr><td>Example</td><td>Student class</td><td>Web server and database server</td><td>student1 : Student</td></tr></table></div>
+ <h3>Class Diagram vs Object Diagram</h3><p>A Class Diagram is a general blueprint defining classes and their relationships. An Object Diagram shows concrete instances created from those classes, including their actual attribute values at a selected moment.</p>
+ <h3>Class Diagram vs Deployment Diagram</h3><p>A Class Diagram describes the logical structure of software. A Deployment Diagram describes the physical nodes and execution environments on which software artifacts are deployed.</p>
+ <h3>Object Diagram vs Deployment Diagram</h3><p>An Object Diagram focuses on object instances and links. A Deployment Diagram focuses on the physical runtime environment, hardware nodes and communication paths.</p>
+</div></section>
+
+</main>
+<footer><strong>ICT 3107 · Software Engineering and Project Management</strong><br>UML Studio · Prepared by Md. Abu Bakor · ID IT24014<br>Department of ICT, MBSTU</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Top-level navigation
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>{
+ $$('.nav button').forEach(x=>x.classList.toggle('active',x===b));
+ $$('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));
+ window.scrollTo({top:0,behavior:'smooth'});
+}));
+// Tabs
+$$('.tabs').forEach(tabbar=>$$('button',tabbar).forEach(b=>b.addEventListener('click',()=>{
+ const panel=b.closest('.panel');
+ $$('.tabs button',panel).forEach(x=>x.classList.toggle('active',x===b));
+ $$('.tab-content',panel).forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+})));
+// Theme
+const themeBtn=$('#themeBtn');
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('uml-studio-theme',t);themeBtn.textContent=t==='dark'?'☀ Light mode':'☾ Dark mode'}
+setTheme(localStorage.getItem('uml-studio-theme')||'dark');
+themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+// SVG helpers and interactive nodes
+const NS='http://www.w3.org/2000/svg', views={class:{s:1,x:0,y:0},deployment:{s:1,x:0,y:0},object:{s:1,x:0,y:0}}, descriptions={};
+function el(tag,attrs={},txt){let n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt!==undefined)n.textContent=txt;return n}
+function txt(g,x,y,t,cls='nodeText',anchor='middle'){g.append(el('text',{x,y,class:cls,'text-anchor':anchor},t))}
+function line(svg,x1,y1,x2,y2,label='',dashed=false){svg.append(el('path',{d:`M${x1} ${y1} L${x2} ${y2}`,class:'edge','stroke-dasharray':dashed?'6 4':'none'}));if(label)txt(svg,(x1+x2)/2,(y1+y2)/2-7,label,'edge-label')}
+function diamond(svg,x,y,filled){svg.append(el('path',{d:`M${x} ${y} l12 -9 12 9 -12 9 Z`,fill:filled?'var(--text)':'var(--panel)',stroke:'var(--muted)','stroke-width':1.6}))}
+function triangle(svg,x,y){svg.append(el('path',{d:`M${x} ${y} l-14 -9 v18 Z`,fill:'var(--panel)',stroke:'var(--muted)','stroke-width':1.6}))}
+function node(svg,id,x,y,w,h,title,rows,desc){
+ let g=el('g',{class:'node',tabindex:'0',role:'button','aria-label':title});
+ g.append(el('rect',{x,y,width:w,height:h,rx:5}));
+ txt(g,x+w/2,y+20,title);
+ g.append(el('line',{x1:x,y1:y+29,x2:x+w,y2:y+29,stroke:'var(--line)'}));
+ rows.forEach((r,i)=>txt(g,x+9,y+47+i*16,r,'small','start'));
+ const choose=()=>{ $$('.node',svg).forEach(n=>n.classList.toggle('selected',n===g));const box=$('#'+svg.id.replace('-svg','')+'-info');box.innerHTML='';let strong=document.createElement('strong');strong.textContent=desc[0];let p=document.createElement('p');p.textContent=desc[1];box.append(strong,p)};
+ g.addEventListener('click',choose);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});
+ svg.append(g);
+}
+function drawClass(){
+ let s=$('#class-svg');s.innerHTML='';
+ // Generalization: child to parent, hollow triangle at Person end
+ line(s,270,190,270,145);triangle(s,270,145);
+ line(s,610,190,610,145);triangle(s,610,145);
+ // Department aggregation ends at department diamond
+ line(s,450,330,270,390);diamond(s,450,330,false);
+ line(s,450,330,680,390);diamond(s,450,330,false);
+ // Student composition to Enrollment; Enrollment association to Course
+ line(s,270,290,270,405);diamond(s,270,290,true);
+ line(s,390,450,510,450);
+ txt(s,450,440,'course reference','edge-label');
+ node(s,'person',365,35,220,110,'«abstract» Person',['# name : String','# id : String','+ displayInfo()'],['Person — Abstract base class','Person contains shared identity attributes. Student and Teacher inherit from this abstract parent.']);
+ node(s,'student',155,190,230,105,'Student',['- semester : String','+ enrollCourse()'],['Student','Student is a Person and owns its Enrollment records in this model.']);
+ node(s,'teacher',495,190,230,105,'Teacher',['- designation : String','+ teachCourse()'],['Teacher','Teacher inherits Person and represents an academic staff member.']);
+ node(s,'department',345,330,210,105,'Department',['- name : String','+ addTeacher()'],['Department','Department aggregates teachers and courses. Aggregation means those parts can exist independently.']);
+ node(s,'enrollment',155,405,235,105,'Enrollment',['- date : Date','- grade : String'],['Enrollment','An enrollment record belongs to a student in this model and references a course.']);
+ node(s,'course',510,405,235,105,'Course',['- courseCode : String','- credit : int'],['Course','A course is offered by a department and referenced by enrollment records.']);
+}
+function drawDeployment(){
+ let s=$('#deployment-svg');s.innerHTML='';
+ line(s,190,245,280,245,'HTTPS');line(s,470,245,555,245,'REST');
+ line(s,745,220,800,125,'HTTPS');line(s,745,275,800,395,'JDBC');
+ node(s,'client',20,180,170,135,'«device» Client',['Browser / Mobile app','Customer interface'],['Client Device','The customer uses a browser or mobile application. It sends secure HTTPS requests to the web server.']);
+ node(s,'web',280,180,190,135,'«device» Web Server',['Web runtime','web.war'],['Web Server','The web server receives HTTPS requests and serves the user interface, forwarding application requests to the application server.']);
+ node(s,'app',555,180,190,135,'«device» Application Server',['JVM / Runtime','shopping-app.jar'],['Application Server','The application server executes business logic, manages orders and calls payment and database services.']);
+ node(s,'payment',800,55,140,125,'«device» Payment Gateway',['Payment API','Transaction'],['Payment Gateway','An external payment provider processes payment requests and returns transaction status.']);
+ node(s,'database',800,355,140,125,'«device» Database Server',['SQL database','Orders / Users'],['Database Server','Stores user, product and order records. A Java application may connect using JDBC.']);
+}
+function drawObject(){
+ let s=$('#object-svg');s.innerHTML='';
+ line(s,255,175,385,175,'enrols');line(s,255,205,255,365);line(s,500,205,500,365);line(s,385,420,500,420);line(s,500,420,745,420);line(s,745,365,745,205,'teaches');
+ node(s,'studentObj',55,75,200,130,'student1 : Student',['studentId="IT24014"','name="Rahim"','semester="4th"'],['student1 : Student','A student instance with ID IT24014, name Rahim and semester 4th.']);
+ node(s,'enrollObj',385,75,230,130,'enrollment1 : Enrollment',['date="2026-09-01"','grade="A"'],['enrollment1 : Enrollment','An enrollment instance recording the date and grade. It connects student1 and course1.']);
+ node(s,'courseObj',745,75,190,130,'course1 : Course',['code="ICT3107"','credit=3'],['course1 : Course','A three-credit Software Engineering course with code ICT3107.']);
+ node(s,'teacherObj',55,365,200,120,'teacher1 : Teacher',['teacherId="T101"','name="Dr. Karim"'],['teacher1 : Teacher','The teacher assigned to the course.']);
+ node(s,'departmentObj',385,365,230,120,'department1 : Department',['name="ICT"','building="Academic"'],['department1 : Department','The ICT Department offering the course and organizing academic activities.']);
+}
+function updateView(page){let v=views[page],s=$('#'+page+'-svg');s.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`;$('#'+page+'-zoom').textContent=Math.round(v.s*100)+'%'}
+function zoom(page,f){views[page].s=Math.max(.55,Math.min(2.4,views[page].s*f));updateView(page)}
+function reset(page){views[page]={s:1,x:0,y:0};updateView(page)}
+['class','deployment','object'].forEach(page=>{
+ const wrap=$('#'+page+'-wrap');let drag=false,sx=0,sy=0,ox=0,oy=0;
+ wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.node'))return;drag=true;sx=e.clientX;sy=e.clientY;ox=views[page].x;oy=views[page].y;wrap.setPointerCapture(e.pointerId)});
+ wrap.addEventListener('pointermove',e=>{if(!drag)return;views[page].x=ox+e.clientX-sx;views[page].y=oy+e.clientY-sy;updateView(page)});
+ ['pointerup','pointercancel'].forEach(ev=>wrap.addEventListener(ev,()=>drag=false));
+});
+drawClass();drawDeployment();drawObject();
+
+// Step-by-step explainers
+const stepData={
+ class:[['Identify candidate classes','Read the problem and identify Person, Student, Teacher, Department, Course and Enrollment.'],['Add attributes and operations','Define data such as student ID, name and course code, then list relevant operations.'],['Model inheritance','Student and Teacher inherit common identity information from Person.'],['Model aggregation','Department aggregates Teacher and Course; these can exist independently.'],['Model composition and association','Student composes Enrollment records; Enrollment is associated with Course.'],['Review multiplicity and notation','Add suitable multiplicities and verify each UML connector.']],
+ deployment:[['Identify nodes','List client device, web server, application server, payment gateway and database server.'],['Identify environments','Determine the runtime or execution environment hosted by each node.'],['Identify artifacts','List deployable items such as web.war and shopping-app.jar.'],['Deploy artifacts','Place each artifact on the node where it executes.'],['Connect nodes','Draw communication paths between the client and services.'],['Label communication','Use HTTPS, REST and JDBC labels where appropriate and review the topology.']],
+ object:[['Choose a snapshot','Decide which moment of the university enrollment scenario to represent.'],['Create object instances','Create student1, enrollment1, course1, teacher1 and department1.'],['Assign values','Give each instance concrete attribute values.'],['Add object links','Connect student1 to enrollment1 and enrollment1 to course1.'],['Add related links','Connect the course with its teacher and department.'],['Validate the snapshot','Check that values and links are consistent with the underlying class model.']]
+};
+const stepIndex={class:0,deployment:0,object:0};
+function beginSteps(page){stepIndex[page]=0;$('#'+page+'-step').classList.remove('hidden');showStep(page)}
+function showStep(page){
+ let i=stepIndex[page],d=stepData[page][i],box=$('#'+page+'-step');box.innerHTML='';
+ let count=document.createElement('div');count.className='step-count';count.textContent=`STEP ${i+1} OF 6`;
+ let h=document.createElement('h4');h.textContent=d[0];let p=document.createElement('p');p.textContent=d[1];
+ let controls=document.createElement('div');controls.className='step-controls';
+ let prev=document.createElement('button');prev.className='btn';prev.textContent='← Previous';prev.disabled=i===0;prev.onclick=()=>{stepIndex[page]--;showStep(page)};
+ let next=document.createElement('button');next.className='btn primary';next.textContent=i===5?'Finish':'Next →';next.onclick=()=>{if(i===5){box.classList.add('hidden')}else{stepIndex[page]++;showStep(page)}};
+ controls.append(prev,next);box.append(count,h,p,controls);
+}
+
+// Quizzes
+const quizData={
+ class:[['What does a Class Diagram describe?',['Dynamic sequence','Static structure','Network hardware','User interface only'],1,'It describes classes and their static relationships.'],['Which symbol means private?',['+','-','#','~'],1,'The minus sign means private visibility.'],['Which connector uses a filled diamond?',['Association','Aggregation','Composition','Dependency'],2,'Composition uses a filled diamond at the composite/whole end.'],['What does inheritance mean?',['Uses-a','Is-a','Runs-on','Stores-in'],1,'Inheritance is a generalization or is-a relationship.'],['Which relationship uses a dashed line and hollow triangle?',['Association','Realization','Composition','Aggregation'],1,'Realization uses a dashed line and hollow triangle.']],
+ deployment:[['What does a Deployment Diagram show?',['Class methods','Physical deployment','Object attribute values','Algorithm steps'],1,'It shows nodes and deployed software artifacts.'],['Which is a device node?',['Mobile phone','Method','Attribute','Class operation'],0,'A mobile phone is a physical device.'],['What is an artifact?',['Deployable software item','Hardware cable','Class relationship','User role'],0,'An artifact is a physical software deliverable.'],['Which is commonly used for secure web traffic?',['JDBC','HTTPS','UML','SQL only'],1,'HTTPS secures HTTP communication using TLS.'],['What does a communication path connect?',['Attributes','Deployment nodes','Methods','Object values'],1,'A communication path connects nodes.']],
+ object:[['What does an Object Diagram show?',['Classes only','Object instances','Hardware topology','Program flow'],1,'It shows instances and links at a particular time.'],['Which is valid object notation?',['Student1','student1 : Student','Student()','Class.Student'],1,'The notation is objectName : ClassName.'],['What does an Object Diagram represent?',['A snapshot','All future behaviour','Physical deployment','Source code'],0,'It represents a snapshot at a particular moment.'],['What are attribute values?',['Actual instance data','Class relationships','Network paths','Methods'],0,'Attribute values show the data held by an instance.'],['Objects are instances of what?',['Nodes','Classes','Protocols','Artifacts'],1,'An object is an instance of a class.']]
+};
+function buildQuiz(page){
+ let root=$('#'+page+'-quiz');root.innerHTML='';let state={answers:{},score:0};
+ quizData[page].forEach((q,i)=>{
+  let wrap=document.createElement('div');wrap.className='question';
+  let h=document.createElement('h4');h.textContent=`Q${i+1}. ${q[0]}`;wrap.append(h);
+  let feedback=document.createElement('div');feedback.className='feedback';
+  q[1].forEach((opt,j)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+j)+'. '+opt;b.onclick=()=>{
+   if(state.answers[i]!==undefined)return;state.answers[i]=j;
+   [...wrap.querySelectorAll('.option')].forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('correct');if(k===j&&j!==q[2])x.classList.add('wrong')});
+   if(j===q[2])state.score++;feedback.textContent=(j===q[2]?'✓ Correct. ':'✗ Not quite. ')+q[4];
+   if(Object.keys(state.answers).length===5){score.textContent=`Your score: ${state.score}/5`}
+  };wrap.append(b)});
+  wrap.append(feedback);root.append(wrap);
+ });
+ let score=document.createElement('div');score.className='score';score.textContent='Answer all five questions to see your score.';root.append(score);
+ let restart=document.createElement('button');restart.className='btn';restart.textContent='↺ Restart quiz';restart.style.marginTop='10px';restart.onclick=()=>buildQuiz(page);root.append(restart);
+}
+['class','deployment','object'].forEach(buildQuiz);
+</script>
+</body>
+</html>
